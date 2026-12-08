@@ -2,8 +2,8 @@ import { routes, type Locale, type RouteKey } from "@/lib/i18n";
 
 /**
  * Header and footer copy, approved in docs/copy/ and the mockups.
- * In step 3 the menu and footer move to Sanity (D-003); this file stays
- * as the fallback.
+ * The menu and footer are edited in Sanity (D-003); this copy is the
+ * fallback when Sanity has nothing for a language.
  */
 type SiteCopy = {
   nav: { key: RouteKey; label: string }[];
@@ -74,6 +74,29 @@ export const siteCopy: Record<Locale, SiteCopy> = {
   },
 };
 
-export function navItems(locale: Locale) {
-  return siteCopy[locale].nav.map((item) => ({ ...item, href: routes[item.key][locale] }));
+export type NavLink = { label: string; href: string };
+
+export type FooterContent = {
+  tagline: string;
+  status: string;
+  siteTitle: string;
+  siteLinks: NavLink[];
+  contactTitle: string;
+};
+
+/** Menu used when Sanity has no menu for this language. */
+export function navFallback(locale: Locale): NavLink[] {
+  return siteCopy[locale].nav.map((item) => ({ label: item.label, href: routes[item.key][locale] }));
+}
+
+/** Footer used when Sanity has no footer for this language. */
+export function footerFallback(locale: Locale): FooterContent {
+  const { footer } = siteCopy[locale];
+  return {
+    tagline: footer.tagline,
+    status: footer.status,
+    siteTitle: footer.siteTitle,
+    siteLinks: navFallback(locale),
+    contactTitle: footer.contactTitle,
+  };
 }
