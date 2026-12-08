@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { routes, type Locale } from "@/lib/i18n";
-import { email, linkedin, navItems, siteCopy } from "@/content/site";
+import { email, linkedin, siteCopy, type FooterContent } from "@/content/site";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 /** Year of the last build; the site rebuilds on every publish (D-005). */
@@ -9,7 +9,7 @@ async function CopyrightYear() {
   return new Date().getFullYear();
 }
 
-export function SiteFooter({ locale }: { locale: Locale }) {
+export function SiteFooter({ locale, content }: { locale: Locale; content: FooterContent }) {
   const copy = siteCopy[locale];
   return (
     <footer className="site-footer">
@@ -19,19 +19,19 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link className="logo" href={routes.home[locale]}>
               Alexandra<span>.</span>
             </Link>
-            <p>{copy.footer.tagline}</p>
-            <span className="status">{copy.footer.status}</span>
+            <p>{content.tagline}</p>
+            <span className="status">{content.status}</span>
           </div>
           <div className="foot-col">
-            <p className="foot-title">{copy.footer.siteTitle}</p>
-            {navItems(locale).map((item) => (
-              <Link key={item.key} href={item.href}>
+            <p className="foot-title">{content.siteTitle}</p>
+            {content.siteLinks.map((item) => (
+              <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
             ))}
           </div>
           <div className="foot-col">
-            <p className="foot-title">{copy.footer.contactTitle}</p>
+            <p className="foot-title">{content.contactTitle}</p>
             <a href={`mailto:${email}`}>{email}</a>
             <a href={linkedin} target="_blank" rel="noopener">
               LinkedIn
