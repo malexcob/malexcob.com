@@ -1,0 +1,47 @@
+/* Design tokens. Source of truth: docs/diseño.md (design system 1.6.2). */
+:root {
+  /* Color */
+  --bg: #F7F5EF;
+  --surface: #FFFFFF;
+  --ink: #1C1B19;
+  --muted: #5F5B53;
+  --line: #E4E0D6;
+  --green-600: #2F7D4F;
+  --green-700: #276B43;
+  --green-300: #7BC67A;
+  --green-100: #DDEFD9;
+  --coral-500: #F2734B;
+  --coral-700: #B5431E;
+  --coral-100: #FDE4DA;
+  --footer-text: #CFCAC0;
+
+  /* Typography (font families come from next/font in the root layouts) */
+  --font-display: var(--font-cal-sans), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --fs-display: clamp(44px, 6vw, 72px);
+  --fs-h1: clamp(36px, 4.6vw, 56px);
+  --fs-h2: clamp(30px, 3.4vw, 40px);
+  --fs-h3: clamp(24px, 2.4vw, 28px);
+  --fs-h4: 20px;
+  --fs-lead: 20px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-caption: 13px;
+
+  /* Radius */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --section-space: clamp(64px, 8vw, 96px);
+  --container: 1120px;
+  --reading: 65ch;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
