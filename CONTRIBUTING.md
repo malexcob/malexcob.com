@@ -39,3 +39,7 @@ These need a second look at the preview, and a check of the live site right afte
 - URL changes or redirects
 - `robots`, `noindex`, sitemap or canonical changes
 - Changes to the Sanity schema
+
+## Branch rules on `main`
+
+GitHub enforces this: changes reach `main` only through a pull request, the "Lint, types and build" check must pass before merging, and `main` cannot be force-pushed or deleted.

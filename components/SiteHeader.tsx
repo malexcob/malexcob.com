@@ -4,13 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isInSection, routes, type Locale } from "@/lib/i18n";
-import { navItems, siteCopy } from "@/content/site";
+import { siteCopy, type NavLink } from "@/content/site";
 import { LanguageSwitch } from "./LanguageSwitch";
 
-export function SiteHeader({ locale }: { locale: Locale }) {
+export function SiteHeader({ locale, items }: { locale: Locale; items: NavLink[] }) {
   const pathname = usePathname();
   const copy = siteCopy[locale];
-  const items = navItems(locale);
   const homeHref = routes.home[locale];
 
   const [stuck, setStuck] = useState(false);
@@ -56,7 +55,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </Link>
         <nav className="nav" aria-label={copy.ui.mainNav}>
           {items.map((item) => (
-            <Link key={item.key} href={item.href} aria-current={current(item.href)}>
+            <Link key={item.href} href={item.href} aria-current={current(item.href)}>
               {item.label}
             </Link>
           ))}
@@ -102,7 +101,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         </div>
         <nav aria-label={copy.ui.mainNav}>
           {items.map((item) => (
-            <Link key={item.key} href={item.href} aria-current={current(item.href)} onClick={() => setMenuOpen(false)}>
+            <Link key={item.href} href={item.href} aria-current={current(item.href)} onClick={() => setMenuOpen(false)}>
               {item.label}
             </Link>
           ))}
