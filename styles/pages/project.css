@@ -1,0 +1,34 @@
+/* Project page. Mirrors docs/diseno/proyecto*.html. Scoped under .page-project. */
+.page-project .p-head { padding: 28px 0 40px; }
+.page-project .p-head .crumbs { margin-bottom: 26px; }
+.page-project .p-head h1 { font-size: var(--fs-h1); max-width: 18ch; margin: 18px 0 16px; }
+.page-project .p-head .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 60ch; }
+
+.page-project .p-layout { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: start; margin-top: 56px; }
+.page-project .glance { position: sticky; top: 96px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; }
+.page-project .glance h2 { font-size: 20px; margin-bottom: 14px; }
+.page-project .glance dl { display: grid; gap: 14px; }
+.page-project .glance dt { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.page-project .glance dd { font-size: 16px; }
+
+.page-project .prose { max-width: var(--reading); }
+.page-project .prose section { margin-bottom: 48px; }
+.page-project .prose .gallery + section { margin-top: 48px; }
+.page-project .prose h2 { font-size: var(--fs-h2); margin-bottom: 16px; display: flex; gap: 12px; align-items: baseline; }
+.page-project .prose h2[data-n]::before { content: attr(data-n); font-size: 18px; color: var(--coral-700); font-family: var(--font-body); font-weight: 600; }
+.page-project .prose h3 { font-size: 22px; line-height: 1.25; margin: 28px 0 10px; }
+.page-project .prose h3:first-of-type { margin-top: 0; }
+.page-project .prose p + p { margin-top: 16px; }
+.page-project .prose ul { padding-left: 22px; display: grid; gap: 8px; }
+.page-project .result-text { background: var(--coral-100); border-radius: var(--r-lg); padding: 22px 24px; }
+
+.page-project .gallery { display: grid; gap: 22px; margin: 8px 0 0; }
+.page-project .more { margin-top: var(--section-space); }
+.page-project .more h2 { font-size: var(--fs-h2); margin-bottom: 24px; }
+
+@media (max-width: 1023px) {
+  .page-project .p-layout { grid-template-columns: 1fr; gap: 28px; }
+  .page-project .glance { position: static; }
+  .page-project .glance dl { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) { .page-project .glance dl { grid-template-columns: 1fr; } }
