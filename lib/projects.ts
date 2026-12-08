@@ -6,7 +6,7 @@ export type ProjectId = (typeof projectIds)[number];
 
 /** Project URLs per language (D-002: translated slugs). */
 export const projectRoutes = {
-  contentSeo: { en: "/projects/content-seo-blog-leads", es: "/es/proyectos/seo-contenidos-leads-blog" },
+  contentSeo: { en: "/projects/blog-seo-strategy", es: "/es/proyectos/estrategia-seo-para-blog" },
   migration: { en: "/projects/website-migration", es: "/es/proyectos/migracion-sitio-web" },
   aiContent: { en: "/projects/ai-content-system", es: "/es/proyectos/sistema-contenido-ia" },
   aiReporting: { en: "/projects/ai-reporting-system", es: "/es/proyectos/sistema-reportes-ia" },
