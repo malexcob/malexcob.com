@@ -1,3 +1,12 @@
 [build]
   command = "pnpm run build"
   publish = ".next"
+
+# Netlify serves files in public/ straight from its CDN, so the
+# X-Robots-Tag header set in next.config.ts does not reach them.
+# Before launch, keep them out of search engines here too.
+# At launch (phase 5), decide whether the CV PDFs should be indexable.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
