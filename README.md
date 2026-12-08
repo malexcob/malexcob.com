@@ -13,6 +13,16 @@ pnpm dev
 
 Open http://localhost:3000.
 
+## Making changes
+
+Every change goes through a pull request with a deploy preview. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Before opening one, run:
+
+```bash
+pnpm check
+```
+
 ## Structure
 
 ```
