@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isInSection, routes, type Locale } from "@/lib/i18n";
 import { siteCopy, type NavLink } from "@/content/site";
+import { projectsIndexCopy } from "@/content/projects";
+import { projectIds, projectRoutes } from "@/lib/projects";
+import { BackToProjects } from "./projects/BackToProjects";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 export function SiteHeader({ locale, items }: { locale: Locale; items: NavLink[] }) {
@@ -45,6 +48,8 @@ export function SiteHeader({ locale, items }: { locale: Locale; items: NavLink[]
     menuButton.current?.focus();
   }
 
+  const onProject = projectIds.some((id) => projectRoutes[id][locale] === pathname);
+
   const current = (href: string) => (isInSection(pathname, href) ? "page" : undefined);
 
   return (
@@ -61,6 +66,11 @@ export function SiteHeader({ locale, items }: { locale: Locale; items: NavLink[]
           ))}
         </nav>
         <div className="head-right">
+          {onProject && (
+            <BackToProjects className="back-mobile" href={routes.projects[locale]}>
+              <span aria-hidden="true">←</span> <span className="bm-txt">{projectsIndexCopy[locale].labels.backShort}</span>
+            </BackToProjects>
+          )}
           <LanguageSwitch locale={locale} label={copy.ui.language} />
           <button
             ref={menuButton}

@@ -1,0 +1,33 @@
+/* Projects index. Mirrors docs/diseno/trabajo.html. Scoped under .page-projects. */
+.page-projects .i-head { padding: 28px 0 36px; }
+.page-projects .i-head .crumbs { margin-bottom: 22px; }
+.page-projects .i-head h1 { font-size: var(--fs-display); margin: 14px 0 14px; }
+.page-projects .i-head .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 58ch; }
+
+.page-projects .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.page-projects .filters button { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; min-height: 40px; }
+.page-projects .filters button:hover { color: var(--ink); border-color: var(--ink); }
+.page-projects .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.page-projects .featured { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; margin-bottom: 22px; }
+.page-projects .featured img { width: 100%; height: 100%; object-fit: cover; object-position: left top; min-height: 300px; }
+.page-projects .featured .body { padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.page-projects .featured .tag { align-self: flex-start; background: var(--coral-100); color: var(--coral-700); font-weight: 600; font-size: 13px; padding: 4px 12px; border-radius: var(--r-pill); }
+.page-projects .featured h2 { font-size: var(--fs-h2); }
+.page-projects .featured .metric { font-size: 48px; }
+
+.page-projects .pcard { padding: 0; overflow: hidden; gap: 0; }
+.page-projects .pcard img { aspect-ratio: 16/9; object-fit: cover; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.page-projects .pcard .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.page-projects .pcard .metric { font-size: 30px; }
+.page-projects .pcard h3 { font-size: 22px; }
+.page-projects .pcard .cta { margin-top: auto; padding-top: 8px; }
+.page-projects .hidden { display: none !important; }
+.page-projects .pcard .prob, .page-projects .featured .prob { color: var(--muted); font-size: 16px; }
+.page-projects .area-tag { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--green-700); }
+.page-projects .empty-note { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-lg); padding: 22px 24px; color: var(--muted); max-width: 62ch; }
+
+@media (max-width: 767px) {
+  .page-projects .featured { grid-template-columns: 1fr; }
+  .page-projects .featured img { min-height: 0; aspect-ratio: 16/9; }
+}
