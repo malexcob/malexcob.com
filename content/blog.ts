@@ -22,7 +22,7 @@ export const blogCopy = {
     article: {
       published: "Published",
       updated: "Updated",
-      toc: "On this page",
+      toc: "Table of contents",
       tocLabel: "Table of contents",
       faqShort: "FAQ",
       faq: "Frequently asked questions",
@@ -53,8 +53,8 @@ export const blogCopy = {
     article: {
       published: "Publicado el",
       updated: "Actualizado el",
-      toc: "En esta página",
-      tocLabel: "Índice",
+      toc: "Tabla de contenidos",
+      tocLabel: "Tabla de contenidos",
       faqShort: "Preguntas frecuentes",
       faq: "Preguntas frecuentes",
       authorLabel: "Sobre la autora",

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleBody, headingsOf } from "@/components/blog/ArticleBody";
 import { CoverImage } from "@/components/blog/CoverImage";
-import { TocNav } from "@/components/blog/TocNav";
+import { TocMobile, TocNav } from "@/components/blog/TocNav";
 import { blogCopy, formatDate } from "@/content/blog";
 import { articlePath } from "@/lib/articles";
 import { routes, type Locale } from "@/lib/i18n";
@@ -56,18 +56,7 @@ export async function ArticlePage({ locale, slug }: { locale: Locale; slug: Prom
         {toc.length > 0 ? <TocNav items={toc} title={labels.toc} label={labels.tocLabel} /> : <div />}
 
         <article className="prose">
-          {toc.length > 0 && (
-            <details className="toc-mobile">
-              <summary>{labels.toc}</summary>
-              <ol>
-                {toc.map((item) => (
-                  <li key={item.id}>
-                    <a href={`#${item.id}`}>{item.label}</a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          )}
+          {toc.length > 0 && <TocMobile items={toc} title={labels.toc} />}
 
           <ArticleBody body={article.body} />
 
