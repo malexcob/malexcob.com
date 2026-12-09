@@ -1008,7 +1008,8 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
       "area": "Content SEO & Strategy",
       "chips": [
         "Content strategy",
-        "Blog CRO"
+        "Blog CRO",
+        "Link building"
       ],
       "crumb": "Blog leads",
       "title": "From ~10 leads a month to a blog that brings in leads every month",
@@ -1042,11 +1043,11 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
         },
         {
           "term": "Tools",
-          "desc": "HubSpot, Search Console, GA4, Google Tag Manager, and Microsoft Clarity"
+          "desc": "HubSpot, Search Console, GA4, Google Tag Manager, Microsoft Clarity, and Ahrefs"
         },
         {
           "term": "Worked with",
-          "desc": "Freelance SEO writers, the designer, and the Head of Marketing"
+          "desc": "Freelance SEO writers, the designer, the Head of Marketing, and a link building agency"
         }
       ],
       "body": [
@@ -1081,6 +1082,43 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
             {
               "type": "p",
               "text": "With the blog already gaining traffic, I focused on conversion rate optimization (CRO). I designed the banner strategy: banners that led to the form or to lead magnets. I defined the copy and placement, and worked with the designer on how they looked."
+            },
+            {
+              "type": "h3",
+              "text": "Stage 3 · Link building"
+            },
+            {
+              "type": "p",
+              "text": "I also defined the link building strategy and managed the agency that carried it out over 8 months. All 22 planned links were published, referring domains grew 30%, and DR went from 46 to 49."
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "figures": [
+            {
+              "src": "/images/projects/SEO-strategy-2025.webp",
+              "width": 1600,
+              "height": 643,
+              "alt": "Search Console chart of organic clicks from November 2023 to October 2024, marked where the strategy started",
+              "eager": false,
+              "caption": "Search Console: organic clicks from November 2023 to October 2024. The mark shows when the strategy started."
+            },
+            {
+              "src": "/images/projects/CRO-leadmagnets.webp",
+              "width": 1600,
+              "height": 499,
+              "alt": "Chart of daily clicks on the lead magnet banners",
+              "eager": false,
+              "caption": "Clicks on the blog's lead magnet banners."
+            },
+            {
+              "src": "/images/projects/dr-backlinks-2026.webp",
+              "width": 1059,
+              "height": 889,
+              "alt": "Ahrefs overview of leadsales.io with Domain Rating and backlink profile",
+              "eager": false,
+              "caption": "Ahrefs: backlink profile and Domain Rating for leadsales.io."
             }
           ]
         },
@@ -1094,6 +1132,7 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
               "items": [
                 "I tracked blog leads in HubSpot and compared organic sessions and leads quarter over quarter in 2024, and against the 2023 average.",
                 "I measured impressions and clicks for each banner to see which ones worked best.",
+                "I tracked the published links, referring domains, and DR in Ahrefs.",
                 "I used GA4 and Microsoft Clarity to see how readers behaved on the articles."
               ]
             }
@@ -1121,6 +1160,14 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
               "alt": "Chart of qualified organic blog leads, April 2025 to April 2026",
               "eager": false,
               "caption": "Qualified organic blog leads, April 2025 to April 2026, in HubSpot."
+            },
+            {
+              "src": "/images/projects/contactos-demos-blog-2025.webp",
+              "width": 1600,
+              "height": 721,
+              "alt": "HubSpot charts of contacts and scheduled demos from the blog, by quarter",
+              "eager": false,
+              "caption": "HubSpot: contacts and scheduled demos from the blog, by quarter."
             }
           ]
         }
@@ -1164,7 +1211,8 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
       "area": "SEO de contenidos y estrategia",
       "chips": [
         "Estrategia de contenidos",
-        "CRO del blog"
+        "CRO del blog",
+        "Link building"
       ],
       "crumb": "Leads del blog",
       "title": "De ~10 leads al mes a un canal de leads",
@@ -1198,11 +1246,11 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
         },
         {
           "term": "Herramientas",
-          "desc": "HubSpot, Search Console, GA4, Google Tag Manager y Microsoft Clarity"
+          "desc": "HubSpot, Search Console, GA4, Google Tag Manager, Microsoft Clarity y Ahrefs"
         },
         {
           "term": "Con quién trabajé",
-          "desc": "Redactores SEO freelance, la diseñadora y Head of Marketing"
+          "desc": "Redactores SEO freelance, la diseñadora, Head of Marketing y una agencia de link building"
         }
       ],
       "body": [
@@ -1237,6 +1285,43 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
             {
               "type": "p",
               "text": "Con el blog ya ganando tráfico, me enfoqué en la conversión (CRO). Diseñé la estrategia de banners, que llevaban al formulario o a lead magnets. Definí el copy y la ubicación, y trabajé el diseño con la diseñadora."
+            },
+            {
+              "type": "h3",
+              "text": "Etapa 3 · Link building"
+            },
+            {
+              "type": "p",
+              "text": "También definí la estrategia de link building y coordiné a la agencia que la ejecutó durante 8 meses. Se publicaron los 22 enlaces planeados, los dominios de referencia subieron un 30% y el DR pasó de 46 a 49."
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "figures": [
+            {
+              "src": "/images/projects/SEO-strategy-2025.webp",
+              "width": 1600,
+              "height": 643,
+              "alt": "Gráfico de Search Console con los clics orgánicos de noviembre de 2023 a octubre de 2024, marcado donde empezó la estrategia",
+              "eager": false,
+              "caption": "Search Console: clics orgánicos de noviembre de 2023 a octubre de 2024. La marca indica cuándo empezó la estrategia."
+            },
+            {
+              "src": "/images/projects/CRO-leadmagnets.webp",
+              "width": 1600,
+              "height": 499,
+              "alt": "Gráfico de clics diarios en los banners de lead magnets",
+              "eager": false,
+              "caption": "Clics en los banners de lead magnets del blog."
+            },
+            {
+              "src": "/images/projects/dr-backlinks-2026.webp",
+              "width": 1059,
+              "height": 889,
+              "alt": "Resumen de Ahrefs de leadsales.io con el Domain Rating y el perfil de backlinks",
+              "eager": false,
+              "caption": "Ahrefs: perfil de backlinks y Domain Rating de leadsales.io."
             }
           ]
         },
@@ -1250,6 +1335,7 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
               "items": [
                 "Seguí los leads del blog en HubSpot y comparé las sesiones orgánicas y los leads trimestre contra trimestre en 2024, y contra el promedio de 2023.",
                 "Medí las impresiones y los clics de cada banner para ver cuáles funcionaban mejor.",
+                "Seguí en Ahrefs los enlaces publicados, los dominios de referencia y el DR.",
                 "Usé GA4 y Microsoft Clarity para ver cómo se comportaban los lectores en los artículos."
               ]
             }
@@ -1277,6 +1363,14 @@ export const projectCopy: Record<ProjectId, Record<Locale, Project>> = {
               "alt": "Gráfico de leads orgánicos calificados del blog, de abril de 2025 a abril de 2026",
               "eager": false,
               "caption": "Leads orgánicos calificados del blog, de abril de 2025 a abril de 2026, en HubSpot."
+            },
+            {
+              "src": "/images/projects/contactos-demos-blog-2025.webp",
+              "width": 1600,
+              "height": 721,
+              "alt": "Gráficos de HubSpot con los contactos y las demos agendadas que llegaron del blog, por trimestre",
+              "eager": false,
+              "caption": "HubSpot: contactos y demos agendadas que llegaron del blog, por trimestre."
             }
           ]
         }

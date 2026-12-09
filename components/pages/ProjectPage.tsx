@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactBand } from "@/components/ContactBand";
 import { BackToProjects } from "@/components/projects/BackToProjects";
+import { ZoomableImage } from "@/components/projects/ZoomableImage";
 import { projectCopy, projectsIndexCopy, type BodyBlock, type SectionChild } from "@/content/projects";
 import { routes, type Locale } from "@/lib/i18n";
 import { projectRoutes, type ProjectId } from "@/lib/projects";
@@ -38,20 +39,22 @@ function Child({ child }: { child: SectionChild }) {
   }
 }
 
-function Block({ block }: { block: BodyBlock }) {
+function Block({ block, locale }: { block: BodyBlock; locale: Locale }) {
   if (block.type === "gallery") {
     return (
       <div className="gallery">
         {block.figures.map((fig) => (
           <figure key={fig.src} className="shot">
-            <Image
-              src={fig.src}
-              width={fig.width}
-              height={fig.height}
-              sizes="(max-width: 1023px) 100vw, 720px"
-              priority={fig.eager}
-              alt={fig.alt}
-            />
+            <ZoomableImage src={fig.src} alt={fig.alt} locale={locale}>
+              <Image
+                src={fig.src}
+                width={fig.width}
+                height={fig.height}
+                sizes="(max-width: 1023px) 100vw, 720px"
+                priority={fig.eager}
+                alt={fig.alt}
+              />
+            </ZoomableImage>
             {fig.caption && <figcaption>{fig.caption}</figcaption>}
           </figure>
         ))}
@@ -119,7 +122,7 @@ export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
         </aside>
         <article className="prose">
           {p.body.map((block, i) => (
-            <Block key={i} block={block} />
+            <Block key={i} block={block} locale={locale} />
           ))}
         </article>
       </div>

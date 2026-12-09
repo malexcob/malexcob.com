@@ -54,4 +54,7 @@
 }
 @media (max-width: 767px) {
   .page-home .areas, .page-home .pcards { grid-template-columns: 1fr; }
+  /* Phones: the first screen reaches the CTAs, so the photo goes after them */
+  .page-home .hero h1 { font-size: 2.375rem; }
+  .page-home .photo { order: 0; }
 }
