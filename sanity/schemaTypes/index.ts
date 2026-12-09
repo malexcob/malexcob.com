@@ -4,7 +4,7 @@ import { footer } from "./footer";
 import { menu } from "./menu";
 import { pageSeo } from "./pageSeo";
 import { profile } from "./profile";
-import { accessibleImage, link, localizedString, localizedText, seoFields } from "./shared";
+import { accessibleImage, callout, link, localizedString, localizedText, seoFields, table } from "./shared";
 import { siteSettings } from "./siteSettings";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -19,6 +19,8 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   localizedString,
   localizedText,
   accessibleImage,
+  callout,
+  table,
   link,
   seoFields,
 ];
