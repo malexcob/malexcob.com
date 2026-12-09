@@ -54,4 +54,10 @@
 }
 @media (max-width: 767px) {
   .page-home .areas, .page-home .pcards { grid-template-columns: 1fr; }
+  /* Phones: a smaller photo and tighter hero so "View my projects" fits on the first screen */
+  .page-home .hero { gap: 20px; padding-top: 12px; }
+  .page-home .hero h1 { font-size: 2.375rem; margin: 14px 0; }
+  .page-home .hero .lead { font-size: 1.125rem; margin-bottom: 22px; }
+  .page-home .photo { max-width: 130px; }
+  .page-home .sticker { font-size: 0.8125rem; padding: 7px 11px; bottom: 2px; }
 }
