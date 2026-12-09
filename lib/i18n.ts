@@ -5,6 +5,7 @@
  * with translated slugs. The main language is set only here, so changing
  * it later means editing this file, not every template.
  */
+import { articleTranslationPath } from "./articles";
 import { projectRoutes } from "./projects";
 
 export const locales = ["en", "es"] as const;
@@ -38,7 +39,7 @@ export function alternatePath(pathname: string, target: Locale): string {
   for (const paths of [...Object.values(routes), ...Object.values(projectRoutes)]) {
     if (paths[current] === pathname) return paths[target];
   }
-  return routes.home[target];
+  return articleTranslationPath(pathname, current, target) ?? routes.home[target];
 }
 
 /** True when pathname is the given section or a page inside it. */

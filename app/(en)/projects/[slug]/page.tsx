@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ProjectPage } from "@/components/pages/ProjectPage";
 import { projectCopy } from "@/content/projects";
 import { projectIdFromSlug, projectIds, projectSlug } from "@/lib/projects";
@@ -15,8 +16,17 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   return { title: { absolute: seo.title }, description: seo.description };
 }
 
-export default async function Page({ params }: PageProps<"/projects/[slug]">) {
+async function Project({ params }: { params: PageProps<"/projects/[slug]">["params"] }) {
   const id = projectIdFromSlug((await params).slug, "en");
   if (!id) notFound();
   return <ProjectPage id={id} locale="en" />;
+}
+
+// The slug is read inside Suspense so every project link shares one prefetched shell.
+export default function Page({ params }: PageProps<"/projects/[slug]">) {
+  return (
+    <Suspense>
+      <Project params={params} />
+    </Suspense>
+  );
 }
