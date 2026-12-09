@@ -95,6 +95,9 @@ h4 { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-h4); l
 .crumbs { font-size: 14px; color: var(--muted); }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; }
 .crumbs span { margin: 0 6px; }
+.byline { display: flex; align-items: center; gap: 12px; }
+.byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.byline b { display: block; font-size: 16px; }
 
 /* Shared page pieces */
 .ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }

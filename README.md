@@ -30,7 +30,10 @@ app/          pages (English at the root, Spanish under es/) and /studio
 components/   header, footer, cards, buttons
 content/      approved copy for each page and project
 sanity/       Sanity Studio schema types, structure and queries
-scripts/      one-off scripts (seed-settings.ts loads the approved copy into Sanity)
+scripts/      article-index.mjs (list of article slugs, runs before dev, typecheck and build)
+              and one-off scripts: seed-settings.ts (approved copy into Sanity),
+              seed-test-articles.ts (example articles; delete them before launch)
+generated/    files written by scripts/ at build time (ignored by git)
 styles/       colors, typography, spacing
 public/       photos, favicon
 ```
@@ -38,6 +41,8 @@ public/       photos, favicon
 ## Sanity Studio
 
 The Studio is at `/studio` (log in with the Sanity account). Editing the menu, footer, profile, page SEO or articles there needs no pull request.
+
+Article URLs come from Sanity. The build writes their slugs to `generated/articles.json`, which the proxy uses to answer unknown article URLs with a 404. Until the Sanity webhook is set up (phase 4, step 9), a newly published article appears after the next deploy.
 
 ## Environment variables
 

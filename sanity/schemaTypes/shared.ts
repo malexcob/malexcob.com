@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const LANGUAGES = [
   { id: "en", title: "English" },
@@ -63,7 +63,58 @@ export const accessibleImage = defineType({
           return alt ? true : "Add alt text or mark the image as decorative.";
         }),
     }),
+    defineField({
+      name: "caption",
+      title: "Caption",
+      description: "Optional. Shown under the image inside an article.",
+      type: "string",
+    }),
   ],
+});
+
+/** Green box that highlights one idea or figure in an article. Use once or twice per article. */
+export const callout = defineType({
+  name: "callout",
+  title: "Highlight box",
+  type: "object",
+  fields: [
+    defineField({
+      name: "body",
+      title: "Text",
+      description: "Start with a bold label if useful, for example \"Key fact:\".",
+      type: "array",
+      of: [{ type: "block", styles: [{ title: "Normal", value: "normal" }], lists: [] }],
+      validation: (r) => r.required(),
+    }),
+  ],
+  preview: { select: { blocks: "body" }, prepare: ({ blocks }) => ({ title: blocks?.[0]?.children?.map((c: { text?: string }) => c.text).join("") || "Highlight box" }) },
+});
+
+/** Simple table. The first row is the header. Scrolls sideways on phones. */
+export const table = defineType({
+  name: "table",
+  title: "Table",
+  type: "object",
+  fields: [
+    defineField({ name: "label", title: "Short description", description: "Read by screen readers, for example \"Clicks before and after\".", type: "string", validation: (r) => r.required() }),
+    defineField({
+      name: "rows",
+      title: "Rows",
+      description: "The first row is the header.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "tableRow",
+          title: "Row",
+          fields: [defineField({ name: "cells", title: "Cells", type: "array", of: [{ type: "string" }] })],
+          preview: { select: { cells: "cells" }, prepare: ({ cells }) => ({ title: (cells ?? []).join(" · ") }) },
+        }),
+      ],
+      validation: (r) => r.required().min(2),
+    }),
+  ],
+  preview: { select: { title: "label" }, prepare: ({ title }) => ({ title: title || "Table", subtitle: "Table" }) },
 });
 
 export const link = defineType({
