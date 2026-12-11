@@ -47,8 +47,56 @@ export function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section className="ab-sec" aria-labelledby="story">
+        <header>
+          <h2 id="story">{copy.story.title}</h2>
+          <p>{copy.story.intro}</p>
+        </header>
+        <div className="beats">
+          {copy.story.beats.map((beat) => (
+            <div key={beat.title} className="beat">
+              <h3>{beat.title}</h3>
+              <p>{beat.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
+      <section className="ab-sec" aria-labelledby="how">
+        <header>
+          <h2 id="how">{copy.how.title}</h2>
+          <p>{copy.how.intro}</p>
+        </header>
+        <div className="how">
+          {copy.how.items.map((item) => (
+            <div key={item.title}>
+              <b>{item.title}</b>
+              <p>{item.text}</p>
+            </div>
+          ))}
+          <p className="how-link">
+            <Link className="link-arrow" href={routes.projects[locale]}>
+              {copy.how.projectsLink}
+            </Link>
+          </p>
+        </div>
+      </section>
 
+      <section className="ab-sec" aria-labelledby="reading">
+        <header>
+          <h2 id="reading">{copy.reading.title}</h2>
+          <p>{copy.reading.intro}</p>
+        </header>
+        <div className="reading">
+          {copy.reading.items.map((item) => (
+            <Link key={item.route} className="card" href={routes[item.route][locale]}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span className="link-arrow">{item.cta} →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="ab-sec" aria-labelledby="exp">
         <header>
@@ -117,57 +165,6 @@ export function AboutPage({ locale }: { locale: Locale }) {
             ))}
           </ul>
           <p className="lang-note">{copy.skills.languagesNote}</p>
-        </div>
-      </section>
-
-      <section className="ab-sec" aria-labelledby="how">
-        <header>
-          <h2 id="how">{copy.how.title}</h2>
-          <p>{copy.how.intro}</p>
-        </header>
-        <div className="how">
-          {copy.how.items.map((item) => (
-            <div key={item.title}>
-              <b>{item.title}</b>
-              <p>{item.text}</p>
-            </div>
-          ))}
-          <p className="how-link">
-            <Link className="link-arrow" href={routes.projects[locale]}>
-              {copy.how.projectsLink}
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="ab-sec" aria-labelledby="story">
-        <header>
-          <h2 id="story">{copy.story.title}</h2>
-          <p>{copy.story.intro}</p>
-        </header>
-        <div className="beats">
-          {copy.story.beats.map((beat) => (
-            <div key={beat.title} className="beat">
-              <h3>{beat.title}</h3>
-              <p>{beat.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="ab-sec" aria-labelledby="reading">
-        <header>
-          <h2 id="reading">{copy.reading.title}</h2>
-          <p>{copy.reading.intro}</p>
-        </header>
-        <div className="reading">
-          {copy.reading.items.map((item) => (
-            <Link key={item.route} className="card" href={routes[item.route][locale]}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <span className="link-arrow">{item.cta} →</span>
-            </Link>
-          ))}
         </div>
       </section>
 
