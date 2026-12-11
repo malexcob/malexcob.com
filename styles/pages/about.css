@@ -18,6 +18,9 @@
 .page-about .how > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 22px; }
 .page-about .how b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; margin-bottom: 6px; }
 .page-about .how p { color: var(--muted); font-size: 16px; }
+.page-about .reading { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.page-about .reading p { color: var(--muted); font-size: 16px; }
+.page-about .reading .link-arrow { margin-top: auto; }
 
 .page-about .timeline { list-style: none; border-left: 2px solid var(--line); }
 .page-about .timeline li { position: relative; padding: 0 0 32px 28px; }
@@ -29,6 +32,8 @@
 .page-about .timeline .role { font-weight: 600; color: var(--green-700); }
 .page-about .timeline p { color: var(--muted); margin-top: 6px; }
 .page-about .cv-line { margin-top: 26px; }
+.page-about .lang-note { margin-top: 10px; font-size: var(--fs-small); color: var(--muted); }
+.page-about .how-link { grid-column: 1 / -1; margin-top: 4px; }
 
 .page-about .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .page-about .skill-groups .g { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; }
@@ -57,5 +62,5 @@
   .page-about .ab-sec { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (max-width: 767px) {
-  .page-about .skill-groups, .page-about .how { grid-template-columns: 1fr; }
+  .page-about .skill-groups, .page-about .how, .page-about .reading { grid-template-columns: 1fr; }
 }

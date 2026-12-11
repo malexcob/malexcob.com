@@ -10,7 +10,8 @@ export type AboutCopy = {
   breadcrumb: { label: string; home: string; current: string };
   hero: { eyebrow: string; title: string; niche: string; lead: string; location: string };
   story: { title: string; intro: string; beats: { title: string; text: string }[] };
-  how: { title: string; intro: string; items: { title: string; text: string }[] };
+  how: { title: string; intro: string; items: { title: string; text: string }[]; projectsLink: string };
+  reading: { title: string; intro: string; items: { title: string; text: string; cta: string; route: "writing" | "blog" }[] };
   experience: {
     title: string;
     intro: string;
@@ -26,6 +27,7 @@ export type AboutCopy = {
     tools: string[];
     languagesTitle: string;
     languages: string[];
+    languagesNote: string;
   };
   faq: { title: string; intro: string; items: { q: string; a: string }[] };
   personal: string;
@@ -88,6 +90,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     how: {
       title: "How I work",
       intro: "How I work with data and with people.",
+      projectsLink: "See all projects →",
       items: [
         {
           title: "I use data to decide.",
@@ -105,6 +108,14 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
           title: "I share what I know.",
           text: "At Platzi I ran SEO training sessions for content creators with no SEO experience and wrote guides and documentation for them.",
         },
+      ],
+    },
+    reading: {
+      title: "Read what I write",
+      intro: "Articles that show how I think about content.",
+      items: [
+        { title: "Published articles", text: "8 articles for Platzi and 3 on my personal blog.", cta: "See the articles", route: "writing" },
+        { title: "Blog", text: "I write about SEO and content projects: what I did, why I did it, and how I measured the results.", cta: "Go to the blog", route: "blog" },
       ],
     },
     experience: {
@@ -164,7 +175,8 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
       toolsTitle: "Tools",
       tools,
       languagesTitle: "Languages",
-      languages: ["Spanish (native)", "English (B2)"],
+      languages: ["Spanish (native)", "English (B2)*"],
+      languagesNote: "* Upper intermediate, daily professional use in research, reporting, and written communication.",
     },
     faq: {
       title: "Questions",
@@ -225,6 +237,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
     how: {
       title: "Cómo trabajo",
       intro: "Cómo trabajo con datos y con personas.",
+      projectsLink: "Ver todos los proyectos →",
       items: [
         {
           title: "Decido con datos.",
@@ -242,6 +255,14 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
           title: "Comparto lo que sé.",
           text: "En Platzi di capacitaciones de SEO a creadores de contenido sin experiencia en SEO y les dejé materiales y documentación.",
         },
+      ],
+    },
+    reading: {
+      title: "Lee lo que escribo",
+      intro: "Artículos donde se ve cómo pienso el contenido.",
+      items: [
+        { title: "Artículos publicados", text: "8 artículos en Platzi y 3 en mi blog personal.", cta: "Ver los artículos", route: "writing" },
+        { title: "Blog", text: "Escribo sobre proyectos de SEO y contenido: qué hice, por qué lo decidí y cómo lo medí.", cta: "Ir al blog", route: "blog" },
       ],
     },
     experience: {
@@ -301,7 +322,8 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
       toolsTitle: "Herramientas",
       tools: tools.map((t) => (t === "HTML/CSS" ? "HTML / CSS" : t)),
       languagesTitle: "Idiomas",
-      languages: ["Español (nativo)", "Inglés (B2)"],
+      languages: ["Español (nativo)", "Inglés (B2)*"],
+      languagesNote: "* Intermedio alto, uso profesional diario en investigación, reportes y comunicación escrita.",
     },
     faq: {
       title: "Preguntas",
