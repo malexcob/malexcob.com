@@ -74,6 +74,27 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <p>{item.text}</p>
             </div>
           ))}
+          <p className="how-link">
+            <Link className="link-arrow" href={routes.projects[locale]}>
+              {copy.how.projectsLink}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="ab-sec" aria-labelledby="reading">
+        <header>
+          <h2 id="reading">{copy.reading.title}</h2>
+          <p>{copy.reading.intro}</p>
+        </header>
+        <div className="reading">
+          {copy.reading.items.map((item) => (
+            <Link key={item.route} className="card" href={routes[item.route][locale]}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span className="link-arrow">{item.cta} →</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -143,6 +164,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <li key={language}>{language}</li>
             ))}
           </ul>
+          <p className="lang-note">{copy.skills.languagesNote}</p>
         </div>
       </section>
 
