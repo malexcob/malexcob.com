@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { ContactBand } from "@/components/ContactBand";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
-import { projectCopy, projectsIndexCopy } from "@/content/projects";
+import { areaLabel, projectsIndexCopy } from "@/content/projects";
 import { routes, type Locale } from "@/lib/i18n";
-import { projectIds, projectRoutes } from "@/lib/projects";
+import { projectPath } from "@/lib/projects";
+import { getProjects } from "@/sanity/lib/projects";
 import "@/styles/pages/projects.css";
 
-export function ProjectsIndexPage({ locale }: { locale: Locale }) {
+export async function ProjectsIndexPage({ locale }: { locale: Locale }) {
   const copy = projectsIndexCopy[locale];
-  const cards = projectIds.map((id) => ({
-    href: projectRoutes[id][locale],
-    card: projectCopy[id][locale].card,
-    area: projectCopy[id][locale].area,
+  const cards = (await getProjects(locale)).map((p) => ({
+    href: projectPath(locale, p.slug),
+    title: p.title,
+    featured: Boolean(p.featured),
+    areaKey: p.area,
+    area: areaLabel(locale, p.area),
+    card: p.card,
   }));
 
   return (

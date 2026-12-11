@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { CaseIcon } from "@sanity/icons/Case";
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { SearchIcon } from "@sanity/icons/Search";
 import type { StructureResolver } from "sanity/structure";
@@ -36,7 +37,8 @@ export const structure: StructureResolver = (S) => {
                     .title(`${title} · ${lang.title}`)
                     .filter("_type == $type && language == $language")
                     .params({ type, language: lang.id })
-                    .initialValueTemplates([S.initialValueTemplateItem(`${type}-${lang.id}`)]),
+                    .initialValueTemplates([S.initialValueTemplateItem(`${type}-${lang.id}`)])
+                    .defaultOrdering(type === "project" ? [{ field: "order", direction: "asc" }] : [{ field: "_updatedAt", direction: "desc" }]),
                 ),
             ),
           ),
@@ -64,6 +66,6 @@ export const structure: StructureResolver = (S) => {
       S.listItem()
         .title("Content")
         .icon(DocumentTextIcon)
-        .child(S.list().title("Content").items([perLanguageList("article", "Articles", DocumentTextIcon)])),
+        .child(S.list().title("Content").items([perLanguageList("article", "Articles", DocumentTextIcon), perLanguageList("project", "Projects", CaseIcon)])),
     ]);
 };

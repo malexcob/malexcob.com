@@ -1,7 +1,7 @@
 /**
  * Article URLs (D-002: /blog/{slug} and /es/blog/{slug}).
  *
- * The list of slugs is written at build time by scripts/article-index.mjs,
+ * The list of slugs is written at build time by scripts/content-index.mjs,
  * so the proxy and the language switch can check an article URL without
  * calling Sanity on every request.
  */

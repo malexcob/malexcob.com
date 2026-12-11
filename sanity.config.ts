@@ -12,7 +12,7 @@ import { schemaTypes, singletonTypes } from "./sanity/schemaTypes";
 import { LANGUAGES } from "./sanity/schemaTypes/shared";
 import { structure } from "./sanity/structure";
 
-const perLanguageTypes = ["menu", "footer", "pageSeo", "article"];
+const perLanguageTypes = ["menu", "footer", "pageSeo", "article", "project"];
 
 export default defineConfig({
   name: "malexcob",
@@ -25,7 +25,7 @@ export default defineConfig({
     // New per-language documents get their language from the list they are created in.
     templates: (prev) => [
       ...prev.filter((t) => !singletonTypes.has(t.schemaType) && !perLanguageTypes.includes(t.schemaType)),
-      ...["pageSeo", "article"].flatMap((type) =>
+      ...["pageSeo", "article", "project"].flatMap((type) =>
         LANGUAGES.map((lang) => ({
           id: `${type}-${lang.id}`,
           title: `${lang.title}`,

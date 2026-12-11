@@ -1,10 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import { Image } from "next-sanity/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { ProjectsIndexCopy, Project } from "@/content/projects";
+import type { ProjectsIndexCopy } from "@/content/projects";
 import type { ProjectArea } from "@/lib/projects";
+import type { ProjectCard } from "@/sanity/lib/projects";
 import { FILTER_KEY } from "./filter-storage";
 
 type Filter = "all" | ProjectArea;
@@ -13,7 +14,29 @@ function subscribeHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
   return () => window.removeEventListener("hashchange", onChange);
 }
-type CardData = { href: string; card: Project["card"]; area: string };
+type CardData = {
+  href: string;
+  title: string;
+  featured: boolean;
+  areaKey: ProjectArea;
+  area: string;
+  card: ProjectCard["card"];
+};
+
+function CardImage({ card, sizes, priority }: { card: CardData["card"]; sizes: string; priority?: boolean }) {
+  const dims = card.image.asset?.metadata?.dimensions;
+  if (!card.image.asset || !dims) return null;
+  return (
+    <Image
+      src={card.image as Parameters<typeof Image>[0]["src"]}
+      width={dims.width}
+      height={dims.height}
+      sizes={sizes}
+      priority={priority}
+      alt={priority && !card.image.decorative ? (card.image.alt ?? "") : ""}
+    />
+  );
+}
 
 /**
  * Area filter for the projects index. Every card is in the HTML (for
@@ -37,10 +60,10 @@ export function ProjectsGrid({ copy, cards }: { copy: ProjectsIndexCopy; cards: 
     history.replaceState(null, "", key === "all" ? window.location.pathname : `#${key}`);
   }
 
-  const visible = (c: CardData) => filter === "all" || c.card.area === filter;
+  const visible = (c: CardData) => filter === "all" || c.areaKey === filter;
   const shown = cards.filter(visible).length;
-  const featured = cards.filter((c) => c.card.featured);
-  const rest = cards.filter((c) => !c.card.featured);
+  const featured = cards.filter((c) => c.featured);
+  const rest = cards.filter((c) => !c.featured);
 
   return (
     <>
@@ -56,48 +79,35 @@ export function ProjectsGrid({ copy, cards }: { copy: ProjectsIndexCopy; cards: 
         {shown === 0 ? copy.empty : ""}
       </p>
 
-      {featured.map(({ href, card, area }) => (
-        <Link key={href} className={visible({ href, card, area }) ? "featured" : "featured hidden"} href={href}>
-          <Image
-            src={card.image.src}
-            width={card.image.width}
-            height={card.image.height}
-            sizes="(max-width: 767px) 100vw, 640px"
-            priority
-            alt={card.image.alt}
-          />
+      {featured.map((c) => (
+        <Link key={c.href} className={visible(c) ? "featured" : "featured hidden"} href={c.href}>
+          <CardImage card={c.card} sizes="(max-width: 767px) 100vw, 640px" priority />
           <div className="body">
             <span className="tag">{copy.featuredTag}</span>
-            <span className="meta">{card.meta}</span>
-            <span className="area-tag">{area}</span>
+            <span className="meta">{c.card.meta}</span>
+            <span className="area-tag">{c.area}</span>
             <div>
-              <div className="metric">{card.metric}</div>
-              <div className="metric-label">{card.label}</div>
+              <div className="metric">{c.card.metric}</div>
+              <div className="metric-label">{c.card.label}</div>
             </div>
-            <h2>{card.title}</h2>
-            <p className="prob">{card.problem}</p>
+            <h2>{c.title}</h2>
+            <p className="prob">{c.card.problem}</p>
             <span className="link-arrow">{copy.linkLabel}</span>
           </div>
         </Link>
       ))}
 
       <div className="grid3">
-        {rest.map(({ href, card, area }) => (
-          <Link key={href} className={visible({ href, card, area }) ? "card pcard" : "card pcard hidden"} href={href}>
-            <Image
-              src={card.image.src}
-              width={card.image.width}
-              height={card.image.height}
-              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
-              alt=""
-            />
+        {rest.map((c) => (
+          <Link key={c.href} className={visible(c) ? "card pcard" : "card pcard hidden"} href={c.href}>
+            <CardImage card={c.card} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px" />
             <div className="body">
-              <span className="meta">{card.meta}</span>
-              <span className="area-tag">{area}</span>
-              <div className="metric">{card.metric}</div>
-              <div className="metric-label">{card.label}</div>
-              <h3>{card.title}</h3>
-              <p className="prob">{card.problem}</p>
+              <span className="meta">{c.card.meta}</span>
+              <span className="area-tag">{c.area}</span>
+              <div className="metric">{c.card.metric}</div>
+              <div className="metric-label">{c.card.label}</div>
+              <h3>{c.title}</h3>
+              <p className="prob">{c.card.problem}</p>
               <span className="link-arrow cta">{copy.linkLabel}</span>
             </div>
           </Link>

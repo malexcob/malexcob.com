@@ -6,7 +6,7 @@
  * it later means editing this file, not every template.
  */
 import { articleTranslationPath } from "./articles";
-import { projectRoutes } from "./projects";
+import { projectTranslationPath } from "./projects";
 
 export const locales = ["en", "es"] as const;
 export type Locale = (typeof locales)[number];
@@ -36,10 +36,14 @@ export function localeFromPath(pathname: string): Locale {
 export function alternatePath(pathname: string, target: Locale): string {
   const current = localeFromPath(pathname);
   if (current === target) return pathname;
-  for (const paths of [...Object.values(routes), ...Object.values(projectRoutes)]) {
+  for (const paths of Object.values(routes)) {
     if (paths[current] === pathname) return paths[target];
   }
-  return articleTranslationPath(pathname, current, target) ?? routes.home[target];
+  return (
+    articleTranslationPath(pathname, current, target) ??
+    projectTranslationPath(pathname, current, target) ??
+    routes.home[target]
+  );
 }
 
 /** True when pathname is the given section or a page inside it. */

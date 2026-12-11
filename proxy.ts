@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { articleExists } from "@/lib/articles";
-import { projectIdFromSlug } from "@/lib/projects";
+import { projectExists } from "@/lib/projects";
 
 /**
  * Unknown project and article URLs get a 404 here, before the page renders.
@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
   const locale = pathname.startsWith("/es/") ? "es" : "en";
   const slug = pathname.split("/").pop() ?? "";
   const isArticle = pathname.startsWith("/blog/") || pathname.startsWith("/es/blog/");
-  const exists = isArticle ? articleExists(locale, slug) : Boolean(projectIdFromSlug(slug, locale));
+  const exists = isArticle ? articleExists(locale, slug) : projectExists(locale, slug);
   if (exists) return NextResponse.next();
   return NextResponse.rewrite(new URL("/_unknown-page", request.url));
 }

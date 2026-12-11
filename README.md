@@ -28,11 +28,12 @@ pnpm check
 ```
 app/          pages (English at the root, Spanish under es/) and /studio
 components/   header, footer, cards, buttons
-content/      approved copy for each page and project
+content/      approved copy for each page (projects live in Sanity since 2026-12-11)
 sanity/       Sanity Studio schema types, structure and queries
-scripts/      article-index.mjs (list of article slugs, runs before dev, typecheck and build)
+scripts/      content-index.mjs (list of article and project slugs, runs before dev, typecheck and build)
               and one-off scripts: seed-settings.ts (approved copy into Sanity),
-              seed-test-articles.ts (example articles; delete them before launch)
+              seed-test-articles.ts (example articles; delete them before launch),
+              seed-projects.ts (the 6 projects into Sanity, ran once; edit them in the Studio)
 generated/    files written by scripts/ at build time (ignored by git)
 styles/       colors, typography, spacing
 public/       photos, favicon

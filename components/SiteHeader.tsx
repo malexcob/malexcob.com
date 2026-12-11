@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { isInSection, routes, type Locale } from "@/lib/i18n";
 import { siteCopy, type NavLink } from "@/content/site";
 import { projectsIndexCopy } from "@/content/projects";
-import { projectIds, projectRoutes } from "@/lib/projects";
+import { isProjectPath } from "@/lib/projects";
 import { BackToProjects } from "./projects/BackToProjects";
 import { LanguageSwitch } from "./LanguageSwitch";
 
@@ -48,7 +48,7 @@ export function SiteHeader({ locale, items }: { locale: Locale; items: NavLink[]
     menuButton.current?.focus();
   }
 
-  const onProject = projectIds.some((id) => projectRoutes[id][locale] === pathname);
+  const onProject = isProjectPath(pathname, locale);
 
   const current = (href: string) => (isInSection(pathname, href) ? "page" : undefined);
 
