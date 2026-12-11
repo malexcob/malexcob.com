@@ -188,7 +188,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
         },
         {
           q: "How do you split your work between content and technical SEO?",
-          a: "Most of it is content. On the technical side, I check common issues, like pages Google doesn't index, redirects, and internal links. I led the Leadsales site migration, and an external SEO consultant audited the old site.",
+          a: "Most of it is content. On the technical side, I check common issues, like pages Google doesn't index, redirects, and internal links. I led the Leadsales site migration from WordPress to Next.js and built it with Claude Code.",
         },
         {
           q: "How do you use AI in your work?",
@@ -335,7 +335,7 @@ export const aboutCopy: Record<Locale, AboutCopy> = {
         },
         {
           q: "¿Cómo se reparte tu trabajo entre contenido y SEO técnico?",
-          a: "La mayor parte es contenido. En lo técnico reviso problemas comunes, como páginas que Google no indexa, redirecciones y enlaces internos. Lideré la migración del sitio de Leadsales; un consultor SEO externo auditó el sitio anterior.",
+          a: "La mayor parte es contenido. En lo técnico reviso problemas comunes, como páginas que Google no indexa, redirecciones y enlaces internos. Lideré la migración del sitio de Leadsales de WordPress a Next.js y la construí con Claude Code.",
         },
         {
           q: "¿Cómo usas la IA en tu trabajo?",
