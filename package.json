@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "pnpm articles:index && next dev",
-    "build": "pnpm articles:index && next build",
+    "dev": "pnpm content:index && next dev",
+    "build": "pnpm content:index && next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "pnpm articles:index && next typegen && tsc --noEmit",
+    "typecheck": "pnpm content:index && next typegen && tsc --noEmit",
     "check": "pnpm lint && pnpm typecheck && pnpm build",
-    "articles:index": "node scripts/article-index.mjs"
+    "content:index": "node scripts/content-index.mjs"
   },
   "dependencies": {
     "@sanity/client": "^8.18.0",

@@ -1,6 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import type { ProjectArea } from "@/lib/projects";
-import { projectRoutes } from "@/lib/projects";
+import { projectHref, type ProjectArea } from "@/lib/projects";
 
 /**
  * Home page copy, approved 2026-12-08.
@@ -97,7 +96,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       linkLabel: "View project →",
       items: [
         {
-          href: projectRoutes.contentSeo.en,
+          href: projectHref("contentSeo", "en"),
           tag: "Content SEO & Strategy",
           title: "From ~10 leads a month to a blog that brings in leads every month",
           meta: "Leadsales · 2024–2026",
@@ -110,7 +109,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
             "I optimized the content to bring in traffic and planned the blog's banner strategy to turn that traffic into leads.",
         },
         {
-          href: projectRoutes.migration.en,
+          href: projectHref("migration", "en"),
           tag: "Technical SEO & Automation",
           title: "Site migration: from WordPress to Next.js",
           meta: "Leadsales · 2026",
@@ -177,7 +176,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
       linkLabel: "Ver proyecto →",
       items: [
         {
-          href: projectRoutes.contentSeo.es,
+          href: projectHref("contentSeo", "es"),
           tag: "SEO de contenidos y estrategia",
           title: "De ~10 leads al mes a un canal de leads",
           meta: "Leadsales · 2024–2026",
@@ -190,7 +189,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
             "Optimicé el contenido para atraer tráfico y armé la estrategia de banners del blog para convertirlo en leads.",
         },
         {
-          href: projectRoutes.migration.es,
+          href: projectHref("migration", "es"),
           tag: "SEO técnico y automatización",
           title: "Migración del sitio: de WordPress a Next.js",
           meta: "Leadsales · 2026",

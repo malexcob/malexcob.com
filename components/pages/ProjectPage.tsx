@@ -1,80 +1,85 @@
-import Image from "next/image";
 import Link from "next/link";
+import { PortableText, type PortableTextComponents } from "next-sanity";
+import { Image } from "next-sanity/image";
 import { ContactBand } from "@/components/ContactBand";
 import { BackToProjects } from "@/components/projects/BackToProjects";
 import { ZoomableImage } from "@/components/projects/ZoomableImage";
-import { projectCopy, projectsIndexCopy, type BodyBlock, type SectionChild } from "@/content/projects";
+import { areaLabel, projectsIndexCopy } from "@/content/projects";
 import { routes, type Locale } from "@/lib/i18n";
-import { projectRoutes, type ProjectId } from "@/lib/projects";
+import { projectPath } from "@/lib/projects";
+import type { SanityImage } from "@/sanity/lib/articles";
+import type { Project, ProjectGallery, ProjectSection, ResultNote } from "@/sanity/lib/projects";
 import "@/styles/pages/project.css";
 
-function Child({ child }: { child: SectionChild }) {
-  switch (child.type) {
-    case "p":
-      return <p>{child.text}</p>;
-    case "h3":
-      return <h3>{child.text}</h3>;
-    case "ul":
-      return (
-        <ul>
-          {child.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      );
-    case "result":
-      return (
-        <p className="result-text">
-          {child.text}
-          {child.link && (
-            <>
-              {" "}
-              <a className="link-arrow" href={child.link.href} target="_blank" rel="noopener">
-                {child.link.label}
-              </a>
-            </>
-          )}
-        </p>
-      );
-  }
+const sectionComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <p>{children}</p>,
+    h3: ({ children }) => <h3>{children}</h3>,
+  },
+  list: { bullet: ({ children }) => <ul>{children}</ul> },
+  listItem: { bullet: ({ children }) => <li>{children}</li> },
+  types: {
+    resultNote: ({ value }: { value: ResultNote }) => (
+      <p className="result-text">
+        {value.text}
+        {value.link && (
+          <>
+            {" "}
+            <a className="link-arrow" href={value.link.href} target="_blank" rel="noopener">
+              {value.link.label}
+            </a>
+          </>
+        )}
+      </p>
+    ),
+  },
+};
+
+function GalleryImage({ image, locale }: { image: SanityImage; locale: Locale }) {
+  const dims = image.asset?.metadata?.dimensions;
+  if (!image.asset || !dims) return null;
+  const alt = image.decorative ? "" : (image.alt ?? "");
+  return (
+    <figure className="shot">
+      <ZoomableImage src={`${image.asset.url}?auto=format`} alt={alt} locale={locale}>
+        <Image
+          src={image as Parameters<typeof Image>[0]["src"]}
+          width={dims.width}
+          height={dims.height}
+          sizes="(max-width: 1023px) 100vw, 720px"
+          alt={alt}
+        />
+      </ZoomableImage>
+      {image.caption && <figcaption>{image.caption}</figcaption>}
+    </figure>
+  );
 }
 
-function Block({ block, locale }: { block: BodyBlock; locale: Locale }) {
-  if (block.type === "gallery") {
+function Block({ block, n, locale }: { block: ProjectSection | ProjectGallery; n: number; locale: Locale }) {
+  if (block._type === "projectGallery") {
     return (
       <div className="gallery">
-        {block.figures.map((fig) => (
-          <figure key={fig.src} className="shot">
-            <ZoomableImage src={fig.src} alt={fig.alt} locale={locale}>
-              <Image
-                src={fig.src}
-                width={fig.width}
-                height={fig.height}
-                sizes="(max-width: 1023px) 100vw, 720px"
-                priority={fig.eager}
-                alt={fig.alt}
-              />
-            </ZoomableImage>
-            {fig.caption && <figcaption>{fig.caption}</figcaption>}
-          </figure>
+        {block.images.map((image) => (
+          <GalleryImage key={image._key} image={image} locale={locale} />
         ))}
       </div>
     );
   }
   return (
     <section>
-      <h2 data-n={block.n}>{block.title}</h2>
-      {block.children.map((child, i) => (
-        <Child key={i} child={child} />
-      ))}
+      <h2 data-n={String(n).padStart(2, "0")}>{block.title}</h2>
+      <PortableText value={block.content} components={sectionComponents} />
     </section>
   );
 }
 
-export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
-  const p = projectCopy[id][locale];
+export function ProjectPage({ project: p, locale }: { project: Project; locale: Locale }) {
   const labels = projectsIndexCopy[locale].labels;
   const projectsHref = routes.projects[locale];
+  const sectionNumbers = new Map(
+    p.body.filter((b) => b._type === "projectSection").map((b, i) => [b._key, i + 1] as const),
+  );
+  const more = (p.more ?? []).filter((m) => m.project);
 
   return (
     <div className="page-project">
@@ -87,10 +92,10 @@ export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
           {p.crumb}
         </nav>
         <div className="chips">
-          <span className="chip area">{p.area}</span>
-          {p.chips.map((chip) => (
-            <span key={chip} className="chip">
-              {chip}
+          <span className="chip area">{areaLabel(locale, p.area)}</span>
+          {p.skills.map((skill) => (
+            <span key={skill} className="chip">
+              {skill}
             </span>
           ))}
         </div>
@@ -101,7 +106,7 @@ export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
       <div className="result-box" aria-label={labels.result}>
         <span className="lbl">{labels.result}</span>
         {p.results.map((r) => (
-          <div key={r.value}>
+          <div key={r._key}>
             <div className="m">{r.value}</div>
             <div className="d">{r.label}</div>
           </div>
@@ -113,7 +118,7 @@ export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
           <h2>{labels.glance}</h2>
           <dl>
             {p.glance.map((g) => (
-              <div key={g.term}>
+              <div key={g._key}>
                 <dt>{g.term}</dt>
                 <dd>{g.desc}</dd>
               </div>
@@ -121,8 +126,8 @@ export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
           </dl>
         </aside>
         <article className="prose">
-          {p.body.map((block, i) => (
-            <Block key={i} block={block} locale={locale} />
+          {p.body.map((block) => (
+            <Block key={block._key} block={block} n={sectionNumbers.get(block._key) ?? 0} locale={locale} />
           ))}
         </article>
       </div>
@@ -133,21 +138,23 @@ export function ProjectPage({ id, locale }: { id: ProjectId; locale: Locale }) {
         </BackToProjects>
       </p>
 
-      <div className="more">
-        <h2>{labels.more}</h2>
-        <div className="grid2">
-          {p.more.map((m) => (
-            <Link key={m.id} className="card" href={projectRoutes[m.id][locale]}>
-              <div className="metric">{m.metric}</div>
-              <div className="metric-label">{m.label}</div>
-              <h3>{m.title}</h3>
-              <div className="chips">
-                <span className="chip area">{projectCopy[m.id][locale].area}</span>
-              </div>
-            </Link>
-          ))}
+      {more.length > 0 && (
+        <div className="more">
+          <h2>{labels.more}</h2>
+          <div className="grid2">
+            {more.map((m) => (
+              <Link key={m._key} className="card" href={projectPath(locale, m.project!.slug)}>
+                <div className="metric">{m.metric}</div>
+                <div className="metric-label">{m.label}</div>
+                <h3>{m.project!.title}</h3>
+                <div className="chips">
+                  <span className="chip area">{areaLabel(locale, m.project!.area)}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <ContactBand locale={locale} />
     </div>
